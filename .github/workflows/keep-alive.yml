@@ -1,5 +1,6 @@
 # Render の無料 Web サービスは約15分アクセスがないとスリープする。
 # 5分ごとに /up を叩いて起動状態を維持する。
+# Supabase の無料プランは約1週間利用がないと停止するため、/up/db で DB にも接続する。
 name: Keep Render awake
 
 on:
@@ -10,7 +11,7 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     permissions:
       contents: read
     steps:
@@ -19,4 +20,11 @@ jobs:
           KEEP_ALIVE_URL: ${{ vars.KEEP_ALIVE_URL }}
         run: |
           url="${KEEP_ALIVE_URL:-https://final-project-d423.onrender.com/up}"
-          curl -fsS --retry 5 --retry-all-errors --retry-delay 10 --max-time 90 "$url"
+          curl -fsS --retry 2 --retry-all-errors --retry-delay 10 --max-time 90 "$url"
+
+      - name: Ping database check
+        env:
+          KEEP_ALIVE_URL: ${{ vars.KEEP_ALIVE_URL }}
+        run: |
+          url="${KEEP_ALIVE_URL:-https://final-project-d423.onrender.com/up}"
+          curl -fsS --retry 2 --retry-all-errors --retry-delay 10 --max-time 90 "${url%/}/db"
