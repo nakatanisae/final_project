@@ -31,7 +31,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3.12'
+          ruby-version: '4.0.10'
           bundler-cache: true # bundle install の結果を自動キャッシュして高速化
 
       - name: Set up Database

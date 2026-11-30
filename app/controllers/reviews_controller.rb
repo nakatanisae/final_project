@@ -49,11 +49,11 @@ class ReviewsController < ApplicationController
   end
 
   def writing_params
-    params.require(:review_writing).permit(:content)
+    params.expect(review_writing: [:content])
   end
 
   def set_user_phrase
-    @user_phrase = current_user.user_phrases.find(params[:id])
+    @user_phrase = current_user.user_phrases.find(params.expect(:id))
   end
 
   def reset_stale_review_flags

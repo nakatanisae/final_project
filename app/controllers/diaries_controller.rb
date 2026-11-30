@@ -44,10 +44,10 @@ class DiariesController < ApplicationController
   end
 
   def set_diary
-    @diary = current_user.diaries.find(params[:id])
+    @diary = current_user.diaries.find(params.expect(:id))
   end
 
   def diary_params
-    params.require(:diary).permit(:content)
+    params.expect(diary: [:content])
   end
 end
