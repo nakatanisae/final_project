@@ -58,7 +58,7 @@ flowchart LR
 
 | 分類 | 技術 |
 | --- | --- |
-| バックエンド | Ruby 3.3 / Ruby on Rails 7.1 |
+| バックエンド | Ruby 4.0 / Ruby on Rails 8.1 |
 | フロントエンド | Hotwire（Turbo / Stimulus）/ Tailwind CSS |
 | データベース | PostgreSQL（Supabase） |
 | 認証 | Sorcery |
@@ -243,6 +243,7 @@ erDiagram
 | **Vue.js** | **不採用** | 学習コストは低いが、現在の転職市場における求人数や、将来的なSupabaseとの親和性を考慮した結果、Reactを選んだため。 |
 
 #### DBの比較
+quiexit
 
 | 候補 | 採用/不採用 | 理由 |
 | --- | --- | --- |

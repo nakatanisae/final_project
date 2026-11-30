@@ -1,4 +1,4 @@
-FROM ruby:3.3.12
+FROM ruby:4.0.10
 
 # 開発・アセットビルドに必要なパッケージのインストール（npm, yarnを追加）
 RUN apt-get update -qq && apt-get install -y \

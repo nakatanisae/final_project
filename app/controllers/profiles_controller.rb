@@ -23,8 +23,8 @@ class ProfilesController < ApplicationController
   end
 
   def user_params
-    permitted = params.require(:user).permit(
-      :name, :email, :password, :password_confirmation
+    permitted = params.expect(
+      user: %i[name email password password_confirmation]
     )
     return permitted.except(:password, :password_confirmation) if permitted[:password].blank?
 
