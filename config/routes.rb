@@ -43,6 +43,7 @@ Rails.application.routes.draw do
     namespace :v1 do
       post 'login' => 'sessions#create'
       resources :diaries, only: [:create]
+      resources :phrases, only: [:create]
     end
   end
 end
