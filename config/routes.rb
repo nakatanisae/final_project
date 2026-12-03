@@ -44,6 +44,11 @@ Rails.application.routes.draw do
       post 'login' => 'sessions#create'
       resources :diaries, only: [:create]
       resources :phrases, only: [:create]
+      resources :reviews, only: [:index] do
+        member do
+          post :complete
+        end
+      end
     end
   end
 end
