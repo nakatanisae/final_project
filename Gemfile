@@ -65,5 +65,6 @@ group :development, :test do
   gem 'simplecov', require: false
 end
 
+gem 'rack-cors'
 gem 'ruby-openai'
 gem 'sorcery'
