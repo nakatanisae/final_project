@@ -37,4 +37,11 @@ Rails.application.routes.draw do
       post :save_phrases
     end
   end
+
+  # API for React（/api/v1/...）
+  namespace :api do
+    namespace :v1 do
+      post 'login' => 'sessions#create'
+    end
+  end
 end
