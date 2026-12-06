@@ -24,7 +24,7 @@ module Api
       private
 
       def set_user_phrase
-        @user_phrase = current_user.user_phrases.with_phrase.find_by(id: params[:id])
+        @user_phrase = current_user.user_phrases.find_by(id: params[:id])
         render json: { errors: ['復習するフレーズが見つかりません'] }, status: :not_found unless @user_phrase
       end
 
