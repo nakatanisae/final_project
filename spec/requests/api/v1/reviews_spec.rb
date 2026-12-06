@@ -28,6 +28,15 @@ RSpec.describe 'Api::V1::Reviews', type: :request do
       expect(reviews.pluck('id')).to eq([due.id])
       expect(reviews.first['phrase']).to eq('look forward to')
     end
+
+    it "returns today's review phrases for writing practice" do
+      create_user_phrase(user, 'look forward to', review_stage: 1, next_review_date: Date.current)
+      create_user_phrase(user, 'get used to', review_stage: 0, next_review_date: Date.current + 1.day)
+
+      get '/api/v1/reviews', headers: headers, as: :json
+
+      expect(response.parsed_body['practice_phrases']).to eq(['look forward to'])
+    end
   end
 
   describe 'POST /api/v1/reviews/:id/complete' do
