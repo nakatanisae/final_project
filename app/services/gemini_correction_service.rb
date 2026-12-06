@@ -2,7 +2,9 @@
 
 class GeminiCorrectionService
   URI_BASE = 'https://generativelanguage.googleapis.com/v1beta/openai/'
-  MODEL = 'gemini-3.6-flash'
+  MODEL = 'gemini-3.5-flash-lite'
+  # Give up quickly when Gemini is busy, so the user does not wait too long
+  REQUEST_TIMEOUT_SECONDS = 30
   SYSTEM_PROMPT = <<~PROMPT.chomp
     You are a helpful English tutor. The user will provide a diary entry
     containing a mix of Japanese and English.
@@ -56,7 +58,8 @@ class GeminiCorrectionService
   def client
     OpenAI::Client.new(
       access_token: ENV.fetch('GEMINI_API_KEY', nil),
-      uri_base: URI_BASE
+      uri_base: URI_BASE,
+      request_timeout: REQUEST_TIMEOUT_SECONDS
     )
   end
 
