@@ -6,10 +6,15 @@ module Api
     class ReviewsController < BaseController
       before_action :set_user_phrase, only: :complete
 
+      # reviews：まだ正解・不正解を記録していない、今日の復習フレーズ
+      # practice_phrases：作文で使う、今日の復習フレーズ（Rails 版の画面と同じく due_for_review で決める）
       def index
         reset_stale_review_flags
-        user_phrases = current_user.user_phrases.pending_review.with_phrase
-        render json: { reviews: user_phrases.map { |user_phrase| review_json(user_phrase) } }
+        due_phrases = current_user.user_phrases.due_for_review.with_phrase.to_a
+        render json: {
+          reviews: due_phrases.reject(&:review_completed).map { |user_phrase| review_json(user_phrase) },
+          practice_phrases: due_phrases.map { |user_phrase| user_phrase.phrase.content }
+        }
       end
 
       def complete

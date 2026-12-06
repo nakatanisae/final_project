@@ -20,10 +20,6 @@ module Api
       def diary_params
         params.expect(diary: [:content])
       end
-
-      def diary_json(diary)
-        diary.slice(:id, :content, :corrected_text, :feedback, :suggested_phrases, :created_at)
-      end
     end
   end
 end

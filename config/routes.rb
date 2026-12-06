@@ -49,6 +49,7 @@ Rails.application.routes.draw do
           post :complete
         end
       end
+      resources :review_writings, only: [:create]
     end
   end
 end

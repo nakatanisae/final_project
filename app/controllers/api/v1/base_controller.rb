@@ -21,6 +21,11 @@ module Api
       def bearer_token
         request.authorization.to_s[/\ABearer (.+)\z/, 1]
       end
+
+      # 日記の投稿 API と、復習フレーズを使った作文の API で、同じ形の JSON を返す
+      def diary_json(diary)
+        diary.slice(:id, :content, :corrected_text, :feedback, :suggested_phrases, :created_at)
+      end
     end
   end
 end
